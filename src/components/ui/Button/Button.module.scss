@@ -1,0 +1,92 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// ── Sizes ──────────────────────────────────────────────────────────────────
+.sm {
+  height: 36px;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+
+.md {
+  height: 48px;
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+}
+
+.lg {
+  height: 56px;
+  padding-inline: 1.75rem;
+  font-size: 1.0625rem;
+}
+
+// ── Variants ───────────────────────────────────────────────────────────────
+.primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-stroke);
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+}
+
+// Small-caps label style with border — used for section CTAs
+.highlight {
+  height: auto;
+  padding: 0.625rem 1rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &:hover {
+    background: var(--color-text);
+    color: var(--color-surface);
+    border-color: var(--color-text);
+  }
+}
+
+// Frosted glass style — used on hero "Download Investor Brochure"
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+}

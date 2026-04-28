@@ -1,0 +1,319 @@
+@use '../../../styles/breakpoints' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-stroke);
+  box-shadow: var(--shadow-nav);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+  gap: 1.5rem;
+}
+
+// ── Logo ───────────────────────────────────────────────────────────────────
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+
+  img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+  }
+}
+
+// ── Desktop nav ────────────────────────────────────────────────────────────
+.nav {
+  flex: 1;
+
+  @include down($bp-lg) {
+    display: none;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background var(--transition-fast);
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+// Focus-visible ring for keyboard navigation
+.link:focus-visible,
+.dropdownTrigger:focus-visible,
+.loginBtn:focus-visible,
+.hamburger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+// ── Dropdown trigger ───────────────────────────────────────────────────────
+.dropdownItem {
+  position: relative;
+}
+
+.dropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+}
+
+.chevron {
+  transition: transform var(--transition-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+// ── Mega-menu panel ────────────────────────────────────────────────────────
+.megaMenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+  z-index: 200;
+  min-width: 760px;
+
+  @include down($bp-xl) {
+    left: 0;
+    transform: none;
+    min-width: 680px;
+  }
+}
+
+// ── Left column — category rows ────────────────────────────────────────────
+.megaLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  width: 300px;
+}
+
+.megaCatItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background var(--transition-fast);
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    transition: color var(--transition-fast);
+  }
+
+  &:hover svg {
+    color: var(--color-text);
+  }
+}
+
+// First item gets a subtle highlighted background
+.megaCatHighlighted {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-stroke);
+}
+
+.megaCatContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.megaCatBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.megaCatDot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.megaCatLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+}
+
+.megaCatDesc {
+  font-size: 0.75rem;
+  color: #78716c;
+  line-height: 1.4;
+  margin: 0;
+}
+
+// ── Vertical divider ───────────────────────────────────────────────────────
+.megaDivider {
+  width: 1px;
+  background: var(--color-stroke);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+// ── Right column — sub-items ───────────────────────────────────────────────
+.megaRight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1;
+}
+
+.megaSubItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background var(--transition-fast);
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+}
+
+.megaSubLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+}
+
+.megaSubDesc {
+  font-size: 0.75rem;
+  color: #78716c;
+  line-height: 1.4;
+  margin: 0;
+}
+
+// ── Client Login CTA ───────────────────────────────────────────────────────
+.loginBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding-inline: 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+  font-feature-settings: 'ss01' 1, 'cv01' 1;
+
+  &:hover {
+    opacity: 0.88;
+  }
+
+  @include down($bp-lg) {
+    display: none;
+  }
+}
+
+// ── Hamburger ──────────────────────────────────────────────────────────────
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  @include down($bp-lg) {
+    display: flex;
+  }
+}
+
+.bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+  transform-origin: center;
+}
+
+.barTop  { transform: translateY(7px) rotate(45deg); }
+.barMid  { opacity: 0; }
+.barBot  { transform: translateY(-7px) rotate(-45deg); }

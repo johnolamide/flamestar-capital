@@ -1,0 +1,58 @@
+:root {
+  // ── Colors ──────────────────────────────────────────────────────────────
+  --color-primary:        #0066f6;   // Royal Blue/500
+  --color-primary-light:  #66a3ff;   // Royal Blue/300
+  --color-primary-soft:   #e6f0ff;   // Royal Blue/50
+
+  --color-danger:         #d44946;   // Scarlet Rush/500
+  --color-danger-soft:    #faecea;   // Scarlet Rush/50
+
+  --color-text:           #121417;   // Natural/Deep Charcoal
+  --color-muted:          #4b5563;   // Neutral/600
+  --color-muted-light:    #9ca3af;   // Neutral/400
+  --color-placeholder:    #d1d5db;   // Neutral/300
+
+  --color-stroke:         #e2e8f0;   // Natural/Stroke
+  --color-surface:        #fffffc;   // Natural/Off-White
+  --color-surface-soft:   #f8fafc;
+  --color-white:          #ffffff;
+
+  // Hero / dark section background (deep navy from Figma hero)
+  --color-bg-dark:        #0a0f1e;
+  --color-bg-card:        #111827;
+
+  // ── Typography ──────────────────────────────────────────────────────────
+  --font-sans:  'Geist', 'Inter', sans-serif;
+  --font-mono:  'Geist Mono', monospace;
+
+  // ── Spacing ─────────────────────────────────────────────────────────────
+  --space-4:   0.25rem;
+  --space-8:   0.5rem;
+  --space-12:  0.75rem;
+  --space-16:  1rem;
+  --space-20:  1.25rem;
+  --space-24:  1.5rem;
+  --space-32:  2rem;
+  --space-40:  2.5rem;
+  --space-48:  3rem;
+  --space-64:  4rem;
+  --space-80:  5rem;
+  --space-96:  6rem;
+  --space-120: 7.5rem;
+
+  // ── Border radius ───────────────────────────────────────────────────────
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  // ── Shadows ─────────────────────────────────────────────────────────────
+  --shadow-card: 0 2px 20px 0 rgba(28, 25, 23, 0.05);
+  --shadow-nav:  0 2px 12px 0 rgba(28, 25, 23, 0.08);
+
+  // ── Transitions ─────────────────────────────────────────────────────────
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+}

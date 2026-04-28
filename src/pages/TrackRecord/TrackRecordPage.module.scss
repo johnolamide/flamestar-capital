@@ -1,0 +1,193 @@
+@use '../../styles/breakpoints' as *;
+
+.page { overflow-x: hidden; }
+
+.hero {
+  position: relative; min-height: 850px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  @include down($bp-md) { min-height: 600px; }
+}
+.heroBg {
+  position: absolute; inset: 0; border-radius: var(--radius-xl);
+  margin: 100px 77px 0; overflow: hidden;
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @include down($bp-md) { margin: 0; border-radius: 0; }
+}
+.heroOverlay {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(18,20,23,0.3) 40%, rgba(18,20,23,0.85));
+}
+.heroContent {
+  position: relative; z-index: 1; padding: 220px 180px 80px;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  @include down($bp-lg) { padding: 180px 2rem 60px; }
+  @include down($bp-md) { padding: 120px 1.5rem 48px; }
+}
+.heroEyebrow {
+  font-family: var(--font-mono); font-size: 0.875rem;
+  letter-spacing: 0.08em; color: var(--color-surface);
+}
+.heroHeadline {
+  font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; line-height: 1.05;
+  margin: 0; max-width: 750px;
+}
+
+// ── Performance ────────────────────────────────────────────────────────────
+.performance {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+.perfMeta {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.5rem; text-align: center; margin-bottom: 3rem;
+}
+.perfHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 400;
+  letter-spacing: -0.04em; color: var(--color-text); margin: 0;
+}
+.perfSub {
+  font-size: 1rem; color: var(--color-muted-light);
+  max-width: 864px; line-height: 1.6; margin: 0;
+}
+.chartsGrid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+  @include down($bp-md) { grid-template-columns: 1fr; }
+}
+.chartCard {
+  background: var(--color-surface); border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl); padding: 3rem 2rem 1.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.chartMeta { display: flex; flex-direction: column; gap: 0.5rem; }
+.chartValue {
+  font-size: 2.25rem; font-weight: 500; color: var(--color-text); letter-spacing: -0.02em;
+}
+.chartLabel {
+  font-family: var(--font-mono); font-size: 1rem; color: var(--color-muted);
+}
+// chart SVG handled by shared AnimatedChartCard component
+
+// ── Case Studies ───────────────────────────────────────────────────────────
+.caseStudies {
+  padding-block: var(--space-96);
+  background: var(--color-surface-soft);
+}
+.caseHeader {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.5rem; text-align: center; margin-bottom: 3rem;
+}
+.caseHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 400;
+  letter-spacing: -0.04em; color: var(--color-text); margin: 0;
+}
+.caseSub {
+  font-size: 1rem; color: var(--color-muted-light);
+  max-width: 864px; line-height: 1.6; margin: 0;
+}
+.caseGrid {
+  display: grid; grid-template-columns: 815px 1fr; gap: 1.5rem;
+  @include down($bp-xl) { grid-template-columns: 1fr; }
+}
+.caseFeatured {
+  background: var(--color-surface); border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.caseFeaturedImg {
+  height: 300px; overflow: hidden;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.caseFeaturedBody {
+  padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; flex: 1;
+}
+.caseFeaturedTitle {
+  font-size: 1.5rem; font-weight: 500; color: var(--color-text); margin: 0;
+}
+.caseFeaturedText {
+  font-size: 1rem; color: var(--color-muted); line-height: 1.6; margin: 0;
+}
+.caseArticles {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.articleCard {
+  border: 1px solid var(--color-stroke); border-radius: var(--radius-xl);
+  overflow: hidden; display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  transition: box-shadow var(--transition-base);
+  &:hover { box-shadow: var(--shadow-card); }
+}
+.articleImg {
+  height: 200px; overflow: hidden; border-radius: var(--radius-sm); margin: 1rem 1rem 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.articleBody {
+  padding: 1.5rem 1rem 1rem; display: flex; flex-direction: column; gap: 1rem; flex: 1;
+}
+.articleTitle {
+  font-size: 1.125rem; font-weight: 500; color: var(--color-text); margin: 0;
+}
+.articleExcerpt {
+  font-size: 0.9375rem; color: var(--color-muted-light); line-height: 1.6; margin: 0; flex: 1;
+}
+.articleMeta {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 0.875rem; color: #78716c;
+}
+
+// ── Related ────────────────────────────────────────────────────────────────
+.related {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+.relatedBg {
+  background: var(--color-surface-soft); border-radius: var(--radius-xl);
+  padding: 3rem; display: flex; flex-direction: column; gap: 3rem;
+}
+.relatedIntro {
+  font-size: 1rem; color: var(--color-text); line-height: 1.6; margin: 0;
+  max-width: 1025px;
+}
+.relatedGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  @include down($bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @include down($bp-sm) { grid-template-columns: 1fr; }
+}
+.relatedItem {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.relatedTop {
+  height: 1px; background: var(--color-stroke);
+}
+.relatedTitle {
+  font-size: 1.125rem; font-weight: 500; color: var(--color-text); margin: 0;
+}
+.relatedBody {
+  font-size: 0.9375rem; color: var(--color-muted); line-height: 1.6; margin: 0; flex: 1;
+}
+
+// ── CTA Banner ─────────────────────────────────────────────────────────────
+.ctaBanner {
+  position: relative; margin: 0 77px var(--space-96);
+  border-radius: var(--radius-xl); overflow: hidden;
+  min-height: 400px; display: flex; align-items: center; justify-content: center;
+  @include down($bp-md) { margin: 0 1rem var(--space-64); min-height: 300px; }
+}
+.ctaBannerBg {
+  position: absolute; inset: 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.ctaBannerOverlay { position: absolute; inset: 0; background: var(--color-text); opacity: 0.9; }
+.ctaBannerContent {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 2.5rem; text-align: center; padding: 3rem 2rem; max-width: 936px;
+}
+.ctaBannerHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; margin: 0;
+}
+.ctaBannerBtn {
+  background: var(--color-surface) !important; color: var(--color-text) !important;
+  border: 1px solid var(--color-stroke) !important;
+  font-family: var(--font-mono); padding-inline: 6rem;
+}

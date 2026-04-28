@@ -1,0 +1,127 @@
+@use '../../styles/breakpoints' as *;
+
+.page { overflow-x: hidden; }
+
+.hero {
+  position: relative; min-height: 850px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  @include down($bp-md) { min-height: 600px; }
+}
+.heroBg {
+  position: absolute; inset: 0; border-radius: var(--radius-xl);
+  margin: 100px 77px 0; overflow: hidden;
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @include down($bp-md) { margin: 0; border-radius: 0; }
+}
+.heroOverlay {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(18,20,23,0.3) 40%, rgba(18,20,23,0.85));
+}
+.heroContent {
+  position: relative; z-index: 1; padding: 220px 180px 80px;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  @include down($bp-lg) { padding: 180px 2rem 60px; }
+  @include down($bp-md) { padding: 120px 1.5rem 48px; }
+}
+.heroEyebrow {
+  font-family: var(--font-mono); font-size: 0.875rem;
+  letter-spacing: 0.08em; color: var(--color-surface);
+}
+.heroHeadline {
+  font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; line-height: 1.05;
+  margin: 0; max-width: 750px;
+}
+
+// ── Contact section ────────────────────────────────────────────────────────
+.contact {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+.contactGrid {
+  display: grid; grid-template-columns: 500px 1fr; gap: 3rem; align-items: start;
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+.contactInfo {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.contactHeadline {
+  font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 400;
+  color: var(--color-text); margin: 0; line-height: 1.3;
+}
+.contactBody {
+  font-size: 1rem; color: var(--color-text); line-height: 1.6; margin: 0;
+}
+.trustedLabel {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--color-muted); margin: 0.5rem 0 0;
+}
+.trustedLogos {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+
+  img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+}
+
+// ── Form ───────────────────────────────────────────────────────────────────
+.formCard {
+  background: var(--color-surface); border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl); padding: 3rem 1.5rem;
+}
+.form {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.submitBtn {
+  width: 100%; margin-top: 0.5rem;
+}
+.successMsg {
+  text-align: center; padding: 3rem 1rem;
+  h3 { font-size: 1.5rem; color: var(--color-text); margin: 0 0 1rem; }
+  p { font-size: 1rem; color: var(--color-muted); margin: 0; }
+}
+
+// ── Office ─────────────────────────────────────────────────────────────────
+.officeSection {
+  padding-block: var(--space-96);
+  background: var(--color-surface-soft);
+}
+.officeGrid {
+  display: grid; grid-template-columns: 500px 1fr; gap: 1.5rem;
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+.officeCard {
+  background: var(--color-surface); border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl); padding: 3rem 2rem;
+}
+.officeItems {
+  display: flex; flex-direction: column; gap: 2.5rem;
+}
+.officeItem {
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.officeItemLabel {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--color-muted); margin: 0;
+}
+.officeItemValue {
+  font-size: 1rem; color: var(--color-text); margin: 0; text-decoration: none;
+  &:hover { color: var(--color-primary); }
+}
+.whatsapp {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 1rem; color: var(--color-text); text-decoration: none;
+  margin-top: 0.5rem;
+  &:hover { color: var(--color-primary); }
+}
+.mapCard {
+  background: var(--color-surface); border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl); overflow: hidden; min-height: 445px;
+  iframe { display: block; }
+}

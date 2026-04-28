@@ -1,0 +1,621 @@
+@use '../../styles/breakpoints' as *;
+
+.page { overflow-x: hidden; }
+
+// ── Shared hero pattern ────────────────────────────────────────────────────
+.hero {
+  position: relative;
+  min-height: 850px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  @include down($bp-md) { min-height: 600px; }
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  margin: 100px 77px 0;
+  overflow: hidden;
+
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  @include down($bp-md) { margin: 0; border-radius: 0; }
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(18,20,23,0.3) 40%, rgba(18,20,23,0.85));
+  border-radius: inherit;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding: 220px 180px 80px;
+  max-width: 1000px;
+
+  @include down($bp-lg) { padding: 180px 2rem 60px; }
+  @include down($bp-md) { padding: 120px 1.5rem 48px; }
+}
+
+.heroEyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: var(--color-surface);
+  margin-bottom: 1.5rem;
+}
+
+.heroHeadline {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 500;
+  color: var(--color-surface);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
+  max-width: 750px;
+}
+
+.heroSub {
+  font-size: 1rem;
+  color: var(--color-placeholder);
+  line-height: 1.6;
+  max-width: 675px;
+  margin: 0;
+}
+
+.photoCredit {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 180px 2rem;
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.5);
+  margin: 0;
+
+  @include down($bp-lg) { padding: 1rem 2rem 2rem; }
+}
+
+// ── Intro ──────────────────────────────────────────────────────────────────
+.intro {
+  padding-block: var(--space-80);
+  background: var(--color-surface);
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include down($bp-md) { grid-template-columns: 1fr; }
+}
+
+.introTitle {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.introRight { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.introBody {
+  font-size: 1rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.clientList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    color: var(--color-text);
+  }
+}
+
+.clientBar {
+  display: block;
+  width: 8px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+// ── Stats ──────────────────────────────────────────────────────────────────
+.stats {
+  padding-block: var(--space-64);
+  background: var(--color-surface-soft);
+  border-top: 1px solid var(--color-stroke);
+  border-bottom: 1px solid var(--color-stroke);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+
+  @include down($bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @include down($bp-sm) { grid-template-columns: 1fr; }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-stroke);
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+// ── Mission ────────────────────────────────────────────────────────────────
+// Figma: Box x:102 y:1454 w:1235 h:1038
+// Container inside: x:32 y:48 w:997 h:922 → padding 48px 32px
+.mission {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+
+// Outer box: border, border-radius, padding matches Container offset (32px, 48px)
+.missionBox {
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl);
+  padding: 3rem 2rem; // 48px top/bottom, 32px sides
+  display: flex;
+  flex-direction: column;
+  gap: 6.3125rem; // 101px gap between Mission row (h:680) and Vision field (y:781)
+}
+
+// Mission Row: badge at x:0 w:112, content at x:257 w:740
+// Gap between badge right edge (112) and content left (257) = 145px
+.missionRow {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 9.0625rem; // 145px
+  align-items: start;
+
+  @include down($bp-lg) {
+    grid-template-columns: 112px 1fr;
+    gap: 3rem;
+  }
+
+  @include down($bp-md) { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+.missionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem; // text h:108, then 156-108=48px gap to image → use gap ~3rem
+}
+
+// Figma: large text, h:108 for ~3 lines → ~36px font
+.missionText {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  color: var(--color-text);
+  line-height: 1.3;
+  margin: 0;
+  max-width: 740px;
+}
+
+// Figma: Rectangle 26 at y:156 w:655 h:524
+.missionImg {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  width: 655px;
+  max-width: 100%;
+  aspect-ratio: 655 / 524;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// Vision Field: badge at x:0 w:104, text at x:257 w:740
+// Same 145px gap pattern as mission row
+.visionRow {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 9.0625rem; // 145px
+  align-items: start;
+
+  @include down($bp-lg) {
+    grid-template-columns: 104px 1fr;
+    gap: 3rem;
+  }
+
+  @include down($bp-md) { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+// Figma: h:141 for ~3 lines at ~36px
+.visionText {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  color: var(--color-text);
+  line-height: 1.3;
+  margin: 0;
+  max-width: 740px;
+}
+
+// ── Team ───────────────────────────────────────────────────────────────────
+// Figma: left sidebar (name list) + horizontal scrollable photo carousel
+// 3 cards visible, prev/next chevrons, dot pagination
+.team {
+  padding-block: var(--space-96);
+  background: var(--color-surface-soft);
+}
+
+.teamMeta {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+// Figma: "Leadership Ownership..." at x:359 — left-aligned within the carousel area
+.teamHeadline {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0 0 2.5rem;
+  max-width: 539px;
+}
+
+.teamDivider {
+  border: none;
+  border-top: 1px solid var(--color-stroke);
+  margin: 3rem 0;
+}
+
+// Figma: "Engineroom..." at x:359
+.teamSubHeadline {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0 0 2.5rem;
+  max-width: 688px;
+}
+
+// ── Carousel layout ────────────────────────────────────────────────────────
+// Figma: sidebar at x:102 w:171, cards start at x:359
+.carousel {
+  display: grid;
+  grid-template-columns: 171px 1fr;
+  gap: 3.5rem; // ~56px gap (359 - 102 - 171 = 86px, minus card padding)
+  align-items: flex-start;
+
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+// Left sidebar: vertical list of names with dot indicators
+.carouselSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 0.5rem;
+}
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-muted);
+  text-align: left;
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.sidebarItemActive {
+  color: var(--color-text);
+}
+
+// Figma: Ellipse 4/5/6/7/8 — 18x18 dot indicators
+.sidebarDot {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-stroke);
+  background: transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sidebarDotActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.sidebarName {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+// Right: photo track + meta + controls
+.carouselRight {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+}
+
+// Horizontal scrollable track — 3 cards visible
+// Figma: cards w:320 h:360, gap between cards (703-359-320=24px)
+.carouselTrack {
+  display: flex;
+  gap: 1.5rem; // 24px
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+// Each card: w:320 h:360, border-radius, image fill
+// Figma: Rectangle 27/28/29 at w:320 h:360, Rectangle 45 (shadow) at w:340 h:380
+.carouselCard {
+  flex: 0 0 calc((100% - 3rem) / 3); // 3 visible cards with 2 gaps
+  scroll-snap-align: start;
+
+  @include down($bp-lg) {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+
+  @include down($bp-sm) {
+    flex: 0 0 100%;
+  }
+}
+
+.carouselPhoto {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 320 / 360;
+  border: 1px solid var(--color-stroke);
+  box-shadow: var(--shadow-card);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Name + role shown below the active card
+.carouselMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 0.25rem;
+}
+
+.carouselName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.carouselRole {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+// Controls row: dots (left) + chevrons (right)
+// Figma: Slider at x:359 y:3224, chevrons at x:1193/1237
+.carouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Dot pagination — Figma: 1 active pill (w:28 h:8) + 3 circle dots (8x8)
+.carouselDots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-stroke);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--transition-fast), width var(--transition-fast), border-radius var(--transition-fast);
+}
+
+.dotActive {
+  width: 28px;
+  border-radius: 4px;
+  background: var(--color-text);
+}
+
+// Chevron prev/next buttons — Figma: tabler-icon-square-rounded-chevron-left/right 28x28
+.carouselChevrons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chevronBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  padding: 0;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+// ── Press ──────────────────────────────────────────────────────────────────
+// Figma node 203:5628 — w:1234 h:407
+// Headline: left-aligned w:740, grid starts at y:159
+// 2 rows of 4 logos, each logo item w:280, gap 38px between cols, 32px between rows
+.press {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+
+// Figma: left-aligned, w:740, Geist Regular, ~2rem, color #121417
+.pressHeadline {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0 0 5.4375rem; // ~87px gap to grid (y:159 - y:72)
+  max-width: 740px;
+}
+
+// 4 columns, gap 38px — 2 rows auto-flow
+.pressGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 2.375rem; // row-gap 32px, col-gap 38px
+
+  @include down($bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @include down($bp-sm) { grid-template-columns: 1fr; }
+}
+
+// Each item: top border line, centered logo, label at bottom
+.pressItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// Top border line — Figma: Line at y:0 spanning full w:280
+.pressTopLine {
+  height: 1px;
+  background: var(--color-stroke);
+  margin-bottom: 1rem; // 16px to logo top (logo at y:16)
+}
+
+// Logo centered horizontally within the column — Figma: logo centered at x:88.5/88/69/82.5
+.pressLogoWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px; // logo height from Figma
+  margin-bottom: 1rem; // gap to label (label at y:68, logo bottom ~y:52, gap ~16px)
+}
+
+.pressLogo {
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+// Figma: Geist Regular ~12-14px, color #9ca3af, at y:68
+.pressLabel {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+// ── CTA Banner ─────────────────────────────────────────────────────────────
+.ctaBanner {
+  position: relative;
+  margin: 0 77px var(--space-96);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include down($bp-md) { margin: 0 1rem var(--space-64); min-height: 300px; }
+}
+
+.ctaBannerBg {
+  position: absolute;
+  inset: 0;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.ctaBannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-text);
+  opacity: 0.9;
+}
+
+.ctaBannerContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  text-align: center;
+  padding: 3rem 2rem;
+  max-width: 936px;
+}
+
+.ctaBannerHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  color: var(--color-surface);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.ctaBannerBtn {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-stroke) !important;
+  font-family: var(--font-mono);
+  padding-inline: 6rem;
+}

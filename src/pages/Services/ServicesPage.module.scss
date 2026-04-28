@@ -1,0 +1,197 @@
+@use '../../styles/breakpoints' as *;
+
+.page { overflow-x: hidden; }
+
+.hero {
+  position: relative; min-height: 850px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  @include down($bp-md) { min-height: 600px; }
+}
+.heroBg {
+  position: absolute; inset: 0; border-radius: var(--radius-xl);
+  margin: 100px 77px 0; overflow: hidden;
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @include down($bp-md) { margin: 0; border-radius: 0; }
+}
+.heroOverlay {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(18,20,23,0.3) 40%, rgba(18,20,23,0.85));
+}
+.heroContent {
+  position: relative; z-index: 1; padding: 220px 180px 80px; max-width: 1000px;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  @include down($bp-lg) { padding: 180px 2rem 60px; }
+  @include down($bp-md) { padding: 120px 1.5rem 48px; }
+}
+.heroEyebrow {
+  font-family: var(--font-mono); font-size: 0.875rem;
+  letter-spacing: 0.08em; color: var(--color-surface);
+}
+.heroHeadline {
+  font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; line-height: 1.05;
+  margin: 0; max-width: 750px;
+}
+.heroSub {
+  font-size: 1rem; color: var(--color-placeholder);
+  line-height: 1.6; max-width: 675px; margin: 0;
+}
+
+// ── Intro ──────────────────────────────────────────────────────────────────
+.intro {
+  padding-block: var(--space-80);
+  background: var(--color-surface);
+}
+.introGrid {
+  display: grid; grid-template-columns: 445px 1fr; gap: 3rem; align-items: start;
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+.introTitle {
+  font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 400;
+  color: var(--color-text); margin: 0;
+}
+.introBody {
+  font-size: 1rem; color: var(--color-text); line-height: 1.6; margin: 0;
+}
+
+// ── Service rows ───────────────────────────────────────────────────────────
+.servicesList {
+  padding-block: var(--space-96);
+  background: var(--color-surface-soft);
+  display: flex; flex-direction: column; gap: 0;
+}
+.serviceRow {
+  display: grid; grid-template-columns: 1fr 710px; gap: 2rem;
+  align-items: center; padding-block: var(--space-64);
+  border-bottom: 1px solid var(--color-stroke);
+
+  &:last-child { border-bottom: none; }
+
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+.serviceRowReverse {
+  @include up($bp-lg) { direction: rtl; > * { direction: ltr; } }
+}
+.serviceText {
+  display: flex; flex-direction: column; gap: 2rem; padding-inline: 2rem;
+}
+.serviceLabel {
+  display: flex; align-items: stretch; gap: 1rem;
+}
+.serviceLabelBar {
+  display: block; width: 12px; border-radius: 4px;
+  background: var(--color-primary); flex-shrink: 0;
+}
+.serviceTitle {
+  font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500;
+  color: var(--color-text); margin: 0;
+}
+.serviceBody {
+  font-size: 1rem; color: var(--color-text); line-height: 1.7;
+  margin: 0; padding-left: calc(12px + 1rem);
+}
+.serviceImg {
+  border-radius: var(--radius-xl); overflow: hidden;
+  aspect-ratio: 710 / 400;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// ── Testimonial ────────────────────────────────────────────────────────────
+.testimonial {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+.testimonialCard {
+  max-width: 816px; margin-inline: auto;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 2rem; text-align: center;
+}
+.testimonialLogo {
+  height: 28px;
+  img { height: 100%; width: auto; object-fit: contain; }
+}
+.testimonialQuote {
+  font-size: clamp(1.125rem, 2vw, 1.5rem); color: var(--color-text);
+  line-height: 1.5; margin: 0; font-style: normal;
+}
+.testimonialMeta {
+  display: flex; gap: 2rem; align-items: center;
+  font-family: var(--font-mono); font-size: 0.875rem;
+}
+.testimonialName { color: var(--color-text); font-weight: 500; }
+.testimonialRole { color: var(--color-muted); }
+
+// ── Articles ───────────────────────────────────────────────────────────────
+.articles {
+  padding-block: var(--space-96);
+  background: var(--color-surface-soft);
+}
+.articlesHeader {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.5rem; text-align: center; margin-bottom: 3rem;
+}
+.articlesHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 400;
+  letter-spacing: -0.04em; color: var(--color-text); margin: 0;
+}
+.articlesSub {
+  font-size: 1rem; color: var(--color-muted-light);
+  max-width: 864px; line-height: 1.6; margin: 0;
+}
+.articlesGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  @include down($bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @include down($bp-sm) { grid-template-columns: 1fr; }
+}
+.articleCard {
+  border: 1px solid var(--color-stroke); border-radius: var(--radius-xl);
+  overflow: hidden; display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  transition: box-shadow var(--transition-base);
+  &:hover { box-shadow: var(--shadow-card); }
+}
+.articleImg {
+  height: 280px; overflow: hidden; border-radius: var(--radius-sm);
+  margin: 1rem 1rem 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.articleBody {
+  padding: 1.5rem 1rem 1rem; display: flex;
+  flex-direction: column; gap: 1rem; flex: 1;
+}
+.articleTitle {
+  font-size: 1.25rem; font-weight: 500; color: var(--color-text); margin: 0;
+}
+.articleExcerpt {
+  font-size: 1rem; color: var(--color-muted-light); line-height: 1.6; margin: 0; flex: 1;
+}
+.articleMeta {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 1rem; color: #78716c;
+}
+
+// ── CTA Banner ─────────────────────────────────────────────────────────────
+.ctaBanner {
+  position: relative; margin: 0 77px var(--space-96);
+  border-radius: var(--radius-xl); overflow: hidden;
+  min-height: 400px; display: flex; align-items: center; justify-content: center;
+  @include down($bp-md) { margin: 0 1rem var(--space-64); min-height: 300px; }
+}
+.ctaBannerBg {
+  position: absolute; inset: 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.ctaBannerOverlay { position: absolute; inset: 0; background: var(--color-text); opacity: 0.9; }
+.ctaBannerContent {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 2.5rem; text-align: center; padding: 3rem 2rem; max-width: 936px;
+}
+.ctaBannerHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; margin: 0;
+}
+.ctaBannerBtn {
+  background: var(--color-surface) !important; color: var(--color-text) !important;
+  border: 1px solid var(--color-stroke) !important;
+  font-family: var(--font-mono); padding-inline: 6rem;
+}

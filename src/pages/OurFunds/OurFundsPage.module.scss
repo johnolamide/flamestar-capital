@@ -1,0 +1,172 @@
+@use '../../styles/breakpoints' as *;
+
+.page { overflow-x: hidden; }
+
+.hero {
+  position: relative; min-height: 850px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  @include down($bp-md) { min-height: 600px; }
+}
+.heroBg {
+  position: absolute; inset: 0; border-radius: var(--radius-xl);
+  margin: 100px 77px 0; overflow: hidden;
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @include down($bp-md) { margin: 0; border-radius: 0; }
+}
+.heroOverlay {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(18,20,23,0.3) 40%, rgba(18,20,23,0.85));
+}
+.heroContent {
+  position: relative; z-index: 1; padding: 220px 180px 80px;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  @include down($bp-lg) { padding: 180px 2rem 60px; }
+  @include down($bp-md) { padding: 120px 1.5rem 48px; }
+}
+.heroEyebrow {
+  font-family: var(--font-mono); font-size: 0.875rem;
+  letter-spacing: 0.08em; color: var(--color-surface);
+}
+.heroHeadline {
+  font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; line-height: 1.05;
+  margin: 0; max-width: 750px;
+}
+
+// ── What We Do ─────────────────────────────────────────────────────────────
+.whatWeDo {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.whatWeMeta {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.5rem; text-align: center; margin-bottom: 4rem;
+}
+.whatWeHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 400;
+  letter-spacing: -0.04em; color: var(--color-text); max-width: 777px; margin: 0;
+}
+.whatWeSub {
+  font-size: 1rem; color: var(--color-muted-light);
+  max-width: 654px; line-height: 1.6; margin: 0;
+}
+.whatWeGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  @include down($bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @include down($bp-sm) { grid-template-columns: 1fr; }
+}
+.whatWeCard {
+  background: var(--color-surface); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card); padding: 3rem 2rem 3.5rem;
+  display: flex; flex-direction: column; gap: 3rem;
+}
+.whatWeNum {
+  font-family: var(--font-mono); font-size: 2.25rem; font-weight: 500;
+  color: var(--color-primary); letter-spacing: -0.04em; font-feature-settings: 'ss09' 1;
+}
+.whatWeText { display: flex; flex-direction: column; gap: 1.5rem; }
+.whatWeTitle {
+  font-size: 1.5rem; font-weight: 500; color: var(--color-text); margin: 0;
+}
+.whatWeBody {
+  font-size: 1rem; color: var(--color-muted-light); line-height: 1.6; margin: 0;
+}
+
+// ── Fund rows ──────────────────────────────────────────────────────────────
+.fundsList {
+  padding-block: var(--space-96);
+  background: var(--color-surface-soft);
+  display: flex; flex-direction: column; gap: 0;
+}
+.fundRow {
+  display: grid; grid-template-columns: 1fr 710px; gap: 2rem;
+  align-items: center; padding-block: var(--space-64);
+  border-bottom: 1px solid var(--color-stroke);
+  &:last-child { border-bottom: none; }
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+.fundRowReverse {
+  @include up($bp-lg) { direction: rtl; > * { direction: ltr; } }
+}
+.fundText {
+  display: flex; flex-direction: column; gap: 2rem; padding-inline: 2rem;
+}
+.fundLabel { display: flex; align-items: stretch; gap: 1rem; }
+.fundLabelBar {
+  display: block; width: 12px; border-radius: 4px;
+  background: var(--color-primary); flex-shrink: 0;
+}
+.fundTitle {
+  font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500;
+  color: var(--color-text); margin: 0;
+}
+.fundBody {
+  font-size: 1rem; color: var(--color-text); line-height: 1.7;
+  margin: 0; padding-left: calc(12px + 1rem);
+}
+.fundImg {
+  border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 710 / 400;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// ── CEO Quote ──────────────────────────────────────────────────────────────
+.ceoQuote {
+  padding-block: var(--space-96);
+  background: var(--color-surface);
+}
+.ceoCard {
+  position: relative; border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-xl); padding: 4rem 3rem;
+  max-width: 1075px; margin-inline: auto;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.ceoOpenQuote {
+  font-size: 10rem; line-height: 0.5; color: var(--color-primary);
+  font-weight: 700; display: block;
+}
+.ceoText {
+  font-size: clamp(1.25rem, 2vw, 1.75rem); color: var(--color-text);
+  line-height: 1.4; margin: 0; font-style: normal; max-width: 638px;
+}
+.ceoMeta { display: flex; flex-direction: column; gap: 0.375rem; }
+.ceoName {
+  font-family: var(--font-mono); font-size: 1rem; font-weight: 500;
+  color: var(--color-text); margin: 0;
+}
+.ceoRole {
+  font-family: var(--font-mono); font-size: 0.875rem;
+  color: var(--color-muted); margin: 0;
+}
+.ceoPhoto {
+  position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+  width: 200px; height: 240px; border-radius: var(--radius-xl); overflow: hidden;
+  img { width: 100%; height: 100%; object-fit: cover; }
+  @include down($bp-md) { position: static; transform: none; width: 100%; height: 200px; }
+}
+
+// ── CTA Banner ─────────────────────────────────────────────────────────────
+.ctaBanner {
+  position: relative; margin: 0 77px var(--space-96);
+  border-radius: var(--radius-xl); overflow: hidden;
+  min-height: 400px; display: flex; align-items: center; justify-content: center;
+  @include down($bp-md) { margin: 0 1rem var(--space-64); min-height: 300px; }
+}
+.ctaBannerBg {
+  position: absolute; inset: 0;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+.ctaBannerOverlay { position: absolute; inset: 0; background: var(--color-text); opacity: 0.9; }
+.ctaBannerContent {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 2.5rem; text-align: center; padding: 3rem 2rem; max-width: 936px;
+}
+.ctaBannerHeadline {
+  font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500;
+  color: var(--color-surface); letter-spacing: -0.04em; margin: 0;
+}
+.ctaBannerBtn {
+  background: var(--color-surface) !important; color: var(--color-text) !important;
+  border: 1px solid var(--color-stroke) !important;
+  font-family: var(--font-mono); padding-inline: 6rem;
+}

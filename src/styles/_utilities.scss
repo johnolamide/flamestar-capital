@@ -1,0 +1,78 @@
+@use './breakpoints' as *;
+
+// ── Layout ─────────────────────────────────────────────────────────────────
+.container {
+  @include container;
+}
+
+.container-wide {
+  @include container-wide;
+}
+
+// ── Section spacing ────────────────────────────────────────────────────────
+.section {
+  padding-block: var(--space-96);
+
+  @include down($bp-md) {
+    padding-block: var(--space-64);
+  }
+}
+
+.section-sm {
+  padding-block: var(--space-64);
+
+  @include down($bp-md) {
+    padding-block: var(--space-48);
+  }
+}
+
+// ── Highlight label (small caps badge above headings) ──────────────────────
+.highlight-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: transparent;
+}
+
+// ── Highlight button (text-only CTA with underline-style) ─────────────────
+.highlight-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background: var(--color-text);
+    color: var(--color-surface);
+  }
+}
+
+// ── Visually hidden (a11y) ─────────────────────────────────────────────────
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

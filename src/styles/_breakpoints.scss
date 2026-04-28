@@ -1,0 +1,28 @@
+$bp-xs: 480px;
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1440px;
+
+@mixin container {
+  width: min(1285px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+@mixin container-wide {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+}
+
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+@mixin down($bp) {
+  @media (max-width: calc(#{$bp} - 1px)) { @content; }
+}
+
+@mixin between($min, $max) {
+  @media (min-width: $min) and (max-width: calc(#{$max} - 1px)) { @content; }
+}
